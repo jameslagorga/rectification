@@ -53,12 +53,12 @@ def generate_rectification_for_pair(cam1_name, cam2_name, cameras, image_size):
 
     # Calculate the relative transformation from camera 1 to camera 2
     R_rel = R2 @ R1.T
-    t_rel = t2 - (R_rel @ t1)
+    t_rel = t2 - R_rel @ t1
 
     # Perform stereo rectification
     R1_rect, R2_rect, P1_rect, P2_rect, Q, roi1, roi2 = cv2.stereoRectify(
         K1, D1, K2, D2, image_size, R_rel, t_rel,
-        flags=cv2.CALIB_ZERO_DISPARITY, alpha=-1
+        flags=cv2.CALIB_ZERO_DISPARITY, alpha=1
     )
 
     # Compute the undistortion and rectification maps
